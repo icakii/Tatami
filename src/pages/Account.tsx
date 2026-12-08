@@ -136,7 +136,7 @@ export function Account() {
                   )}
                 </div>
                 <div className="flex gap-2">
-                  {order.status === 'pending_payment' && (
+                  {order.status === 'pending_payment' && import.meta.env.VITE_ONLINE_PAYMENTS === 'true' && (
                     <button
                       type="button"
                       disabled={!ready}

@@ -143,7 +143,7 @@
     "steps": {
       "order": {
         "title": "You order",
-        "desc": "Fill in a short form about your club and pay the first month online."
+        "desc": "Fill in a short form about your club. It's an inquiry: we get in touch, agree on the details and the price, and only then do you pay."
       },
       "build": {
         "title": "We build the site",
@@ -259,7 +259,7 @@
   },
   "contact": {
     "title": "Contact",
-    "body": "Questions before you order? Write to us.",
+    "body": "Have a question or want a quote? Write to us before ordering, we reply within 1 working day.",
     "email": "hristo@varbanov.eu"
   },
   "footer": {
@@ -326,7 +326,8 @@
     "email": "Email",
     "sentTitle": "Request sent",
     "sentBody": "Thank you! We will write to {{email}} within 1 business day to agree the details and the price. You pay nothing now.",
-    "backHome": "Back to the home page"
+    "backHome": "Back to the home page",
+    "paymentsSoon": "💬 Online payment is coming soon. For now, send an inquiry and talk to us before paying: we reply within 1 working day, agree on everything, and you pay by bank transfer or cash against an invoice."
   },
   "account": {
     "title": "My account",

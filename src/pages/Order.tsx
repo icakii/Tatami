@@ -8,6 +8,10 @@ import { useAuth } from '../hooks/useAuth'
 import { useCreateOrder, usePaddle, useSubmitInquiry, type DomainOption } from '../hooks/useOrders'
 import { DOMAIN_EUR, PLANS, planById, type PlanId } from '../lib/paddle'
 
+// Online payment is still being set up: until VITE_ONLINE_PAYMENTS=true every
+// order is an inquiry and is paid after we've talked.
+const ONLINE_PAYMENTS = import.meta.env.VITE_ONLINE_PAYMENTS === 'true'
+
 const DOMAINS: DomainOption[] = ['subdomain', 'own', 'new']
 
 export function Order() {
@@ -240,7 +244,7 @@ export function Order() {
         <div className="flex items-center justify-between rounded-2xl border border-straw/25 bg-night px-5 py-4">
           <div>
             <p className="text-xs uppercase tracking-[0.15em] text-shiro/50">
-              {plan.quoted ? t('order.quotedSummary') : t('order.summary')}
+              {plan.quoted || !ONLINE_PAYMENTS ? t('order.quotedSummary') : t('order.summary')}
             </p>
             <p className="mt-1 text-xs text-shiro/40">
               {plan.quoted
@@ -254,7 +258,11 @@ export function Order() {
           </motion.p>
         </div>
 
-        {!plan.quoted && (
+        {!ONLINE_PAYMENTS && (
+          <p className="rounded-2xl border border-straw/30 bg-straw/10 px-4 py-3 text-sm leading-relaxed text-shiro/85">{t('order.paymentsSoon')}</p>
+        )}
+
+        {!plan.quoted && ONLINE_PAYMENTS && (
         <label className="flex items-start gap-3 text-sm text-shiro/65">
           <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-1 h-4 w-4 accent-aka" />
           <span>
@@ -267,7 +275,7 @@ export function Order() {
         )}
 
         <FormError message={error} />
-        <div className={`grid gap-3 ${plan.quoted ? '' : 'sm:grid-cols-2'}`}>
+        <div className={`grid gap-3 ${plan.quoted || !ONLINE_PAYMENTS ? '' : 'sm:grid-cols-2'}`}>
           <button
             type="submit"
             onClick={() => setMode('inquiry')}
@@ -276,7 +284,7 @@ export function Order() {
           >
             {pending && mode === 'inquiry' ? '...' : t('order.sendInquiry')}
           </button>
-          {!plan.quoted && (
+          {!plan.quoted && ONLINE_PAYMENTS && (
           <button
             type="submit"
             onClick={() => setMode('pay')}
