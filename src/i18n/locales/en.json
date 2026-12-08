@@ -22,9 +22,9 @@
   },
   "paymentShowcase": {
     "title": "Fees under control",
-    "body": "The coach marks fees as paid with one tap: cash, card on the POS terminal or bank transfer. Parents see right away in the app until when it is paid.",
+    "body": "The coach marks fees as paid with one tap. Parents see right away in the app until when it is paid.",
     "points": {
-      "instant": "\"Paid\" with one tap: cash, card or bank",
+      "instant": "\"Paid\" with one tap",
       "anywhere": "Parents see the status in the app",
       "status": "Anyone 3+ months behind stands out at once"
     },
