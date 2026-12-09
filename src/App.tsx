@@ -10,6 +10,10 @@ import { Login } from './pages/Login'
 import { Order } from './pages/Order'
 import { Register } from './pages/Register'
 
+// Accounts on this site come back with online payments (VITE_ONLINE_PAYMENTS);
+// until then it is presentation + inquiries, and the only login is the club app.
+const ACCOUNTS = import.meta.env.VITE_ONLINE_PAYMENTS === 'true'
+
 function RequireAuth({ children }: { children: ReactNode }) {
   const { session, loading } = useAuth()
   const location = useLocation()
@@ -43,10 +47,10 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/login" element={ACCOUNTS ? <Login /> : <Navigate to="/" replace />} />
+        <Route path="/register" element={ACCOUNTS ? <Register /> : <Navigate to="/" replace />} />
+        <Route path="/forgot-password" element={ACCOUNTS ? <ForgotPassword /> : <Navigate to="/" replace />} />
+        <Route path="/reset-password" element={ACCOUNTS ? <ResetPassword /> : <Navigate to="/" replace />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         {/* Open to everyone: an order is a request, no account needed. */}
@@ -54,9 +58,13 @@ export default function App() {
         <Route
           path="/account"
           element={
-            <RequireAuth>
-              <Account />
-            </RequireAuth>
+            ACCOUNTS ? (
+              <RequireAuth>
+                <Account />
+              </RequireAuth>
+            ) : (
+              <Navigate to="/" replace />
+            )
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />

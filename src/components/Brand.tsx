@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useAuth } from '../hooks/useAuth'
 import { CONTACT_EMAILS } from '../lib/paddle'
 
 // The Tatami mark: four mats in a pinwheel around a half mat, on a hanko-red
@@ -52,7 +51,6 @@ export function LangSwitch() {
 
 export function Nav() {
   const { t } = useTranslation()
-  const { session } = useAuth()
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
@@ -97,12 +95,14 @@ export function Nav() {
         </nav>
         <div className="flex items-center gap-3">
           <LangSwitch />
-          <Link
-            to={session ? '/account' : '/login'}
-            className="rounded-full border border-straw/40 px-4 py-2 font-display text-xs uppercase tracking-wide text-straw transition-colors hover:bg-straw hover:text-night"
+          {/* The only login is the club app; this site has no accounts. */}
+          <a
+            href="https://app.tatamistudio.net"
+            className="whitespace-nowrap rounded-full border border-straw/40 px-4 py-2 font-display text-xs uppercase tracking-wide text-straw transition-colors hover:bg-straw hover:text-night"
           >
-            {session ? t('nav.account') : t('nav.login')}
-          </Link>
+            <span className="sm:hidden">{t('nav.appShort')}</span>
+            <span className="hidden sm:inline">{t('nav.appLogin')}</span>
+          </a>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}

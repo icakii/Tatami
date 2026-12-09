@@ -117,7 +117,9 @@
     "login": "Log in",
     "account": "Account",
     "order": "Order",
-    "services": "Services"
+    "services": "Services",
+    "appLogin": "App login",
+    "appShort": "Log in"
   },
   "hero": {
     "eyebrow": "Born on the tatami. For every martial arts club.",
