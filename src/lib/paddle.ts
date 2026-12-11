@@ -3,7 +3,7 @@
 // seed-paddle-*.ts scripts; production IDs from scripts/paddle-go-live.ts.
 // All prices include VAT.
 
-export type PlanId = 'site' | 'club' | 'club_pro' | 'store' | 'custom'
+export type PlanId = 'site' | 'club' | 'club_pro' | 'app' | 'store' | 'custom'
 
 // 2026-11-17: no online payments for now. Every order is a request; we agree
 // the price with the club and they pay us by bank transfer or cash. Prices on
@@ -48,9 +48,9 @@ const ids = PRICE_IDS[PADDLE_ENV]
 const orUndefined = (id: string) => id || undefined
 
 export const PLANS: Plan[] = [
-  { id: 'site', setup: 200, monthly: 25, quoted: !ONLINE_PAYMENTS, main: true, setupPriceId: orUndefined(ids.site.setup), monthlyPriceId: orUndefined(ids.site.monthly) },
-  { id: 'club', setup: 300, monthly: 89, quoted: !ONLINE_PAYMENTS, main: true, setupPriceId: orUndefined(ids.club.setup), monthlyPriceId: orUndefined(ids.club.monthly) },
-  { id: 'club_pro', setup: 500, monthly: 129, quoted: !ONLINE_PAYMENTS, main: true, setupPriceId: orUndefined(ids.club_pro.setup), monthlyPriceId: orUndefined(ids.club_pro.monthly) },
+  { id: 'site', setup: 150, monthly: 35, quoted: !ONLINE_PAYMENTS, main: true, setupPriceId: orUndefined(ids.site.setup), monthlyPriceId: orUndefined(ids.site.monthly) },
+  { id: 'club', setup: 250, monthly: 60, quoted: !ONLINE_PAYMENTS, main: true, setupPriceId: orUndefined(ids.club.setup), monthlyPriceId: orUndefined(ids.club.monthly) },
+  { id: 'app', setup: 200, monthly: 50, quoted: !ONLINE_PAYMENTS, main: true },
   { id: 'store', setup: 700, monthly: 69, quoted: true, main: false },
   { id: 'custom', setup: 1200, monthly: 129, quoted: true, main: false },
 ]

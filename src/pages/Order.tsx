@@ -77,7 +77,7 @@ export function Order() {
         openCheckout({ id, email, domain_option: domainOption, plan: plan.id })
       } else {
         // A request goes through the server, signed in or not.
-        const withApp = plan.id === 'club' || plan.id === 'club_pro'
+        const withApp = plan.id === 'club' || plan.id === 'club_pro' || plan.id === 'app'
         await submitInquiry.mutateAsync({ ...details, website: form.website, setup: withApp ? setup : undefined })
         if (session) navigate('/account?inquiry=1')
         else setSent(true)
@@ -188,7 +188,7 @@ export function Order() {
           </span>
         </label>
 
-        {(plan.id === 'club' || plan.id === 'club_pro') && (
+        {(plan.id === 'club' || plan.id === 'club_pro' || plan.id === 'app') && (
           <div className="rounded-3xl border border-straw/20 bg-straw/[0.03] p-5">
             <ClubSetupFields value={setup} onChange={setSetup} />
           </div>

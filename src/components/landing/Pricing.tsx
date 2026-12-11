@@ -58,6 +58,11 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
           + {plan.quoted ? `${t('plans.from')} ` : ''}
           {plan.setup} € {t('plans.setup')}
         </p>
+        {featured && (
+          <p className="mt-3 inline-flex self-start rounded-full bg-jade/25 px-3 py-1 text-xs font-semibold text-[#8fd1aa]">
+            {t('plans.save')}
+          </p>
+        )}
 
         <ul className="mt-6 space-y-2.5">
           {features.map((f) => (

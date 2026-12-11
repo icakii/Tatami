@@ -122,7 +122,7 @@
     "appShort": "Log in"
   },
   "hero": {
-    "eyebrow": "Born on the tatami. For every martial arts club.",
+    "eyebrow": "Born on the tatami. For clubs, gyms, schools and salons.",
     "title": "A website, an app and the admin work for your club",
     "body": "We build the website and app, enter your data and keep everything running. You run your club or business.",
     "ctaOrder": "See the plans",
@@ -132,11 +132,11 @@
     "sports": [
       "karate club",
       "judo club",
-      "taekwondo club",
-      "jiu-jitsu club",
-      "aikido club",
-      "kickboxing club",
-      "wrestling club",
+      "gym",
+      "dance club",
+      "tennis club",
+      "learning center",
+      "salon",
       "MMA club"
     ]
   },
@@ -184,7 +184,7 @@
   },
   "pricing": {
     "title": "Pricing",
-    "body": "Example prices. We agree the exact price after a short call, based on your club and what you need.",
+    "body": "Three packages: website only, app only, or both together. Together is the best deal. We agree the exact price after a short call.",
     "quotedTitle": "By quote",
     "addOnsTitle": "Domain",
     "addOns": {
@@ -385,41 +385,30 @@
     "from": "from",
     "perMonth": "/month",
     "setup": "setup",
-    "popular": "Most popular",
+    "popular": "Best value",
     "ctaPick": "Choose",
     "ctaQuote": "Ask for a quote",
     "site": {
       "name": "Website",
-      "tagline": "For anyone who wants to be found online.",
+      "tagline": "Your place online: info, schedule, contact.",
       "features": [
         "Up to 5 pages: home, services, about, gallery, contact",
-        "News or a blog",
-        "Map and contact form",
+        "News, map and contact form",
         "Hosting, SSL and backups",
-        "Up to 2 small changes a month"
+        "Up to 2 small changes a month",
+        "No app or member login"
       ]
     },
     "club": {
-      "name": "Club",
-      "tagline": "Website and app for the club. We enter the starting data.",
+      "name": "Website + app",
+      "tagline": "Everything for the club. The site links straight into the app.",
       "features": [
-        "Club website: schedule, coaches, news, gallery",
-        "Student app with the club logo: schedule, level, fees, competitions",
-        "We enter your students at the start: photos, phones, parents, belts, classes",
-        "Coaches add new students and mark attendance and fees",
-        "We send the news and notifications to students",
-        "Up to 75 students"
-      ]
-    },
-    "club_pro": {
-      "name": "Club Pro",
-      "tagline": "Everything in Club, plus a store and extras.",
-      "features": [
-        "Everything in Club, no student limit",
-        "Store: a reserved kimono shows up for the coach with the child’s height and age",
-        "QR check-in: students scan the code in the hall and attendance marks itself",
-        "Star grades from the coach, like at school (optional)",
-        "Club statistics and priority support"
+        "Website with a \"Log in\" button to the app",
+        "Member app: schedule, fees, level, competitions, notifications",
+        "Coach panel: members, groups, QR attendance, fees, messages",
+        "Sign-up code: parents register themselves",
+        "We import members and data at launch",
+        "No member limit"
       ]
     },
     "store": {
@@ -441,6 +430,23 @@
         "Exact quote after a short call",
         "Built on our proven platform"
       ]
+    },
+    "save": "Save 100 € and 25 €/month vs. separately",
+    "app": {
+      "name": "App only",
+      "tagline": "Already have a website? Use just the system.",
+      "features": [
+        "Member app and coach panel",
+        "QR attendance, fees, messages and notifications",
+        "Sign-up code for parents and members",
+        "We import members at launch",
+        "We link it from a button on your site"
+      ]
+    },
+    "club_pro": {
+      "name": "Club Pro",
+      "tagline": "",
+      "features": []
     }
   },
   "beyond": {
@@ -548,5 +554,17 @@
     },
     "logoNote": "Email us your logo after the request, in the best quality you have.",
     "remove": "Remove"
+  },
+  "demoVideo": {
+    "title": "See it in 40 seconds",
+    "body": "Kime is our demo club. This is a day at a club running on Tatami: from sign-up to the message on the phone.",
+    "points": [
+      "Parents register themselves with a code",
+      "QR attendance at the door",
+      "Who has paid, at a glance",
+      "Notifications straight to the phone"
+    ],
+    "cta": "Open the Kime demo",
+    "play": "Play the video"
   }
 }
