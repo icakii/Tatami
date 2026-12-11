@@ -32,7 +32,9 @@ export function DemoVideo() {
               ))}
             </ul>
             <a
-              href="https://app.tatamistudio.net/kime"
+              href={(import.meta.env.VITE_EXAMPLE_SITE_URL as string | undefined) ?? 'https://kimeclub.onrender.com'}
+              target="_blank"
+              rel="noreferrer"
               className="mt-8 inline-block rounded-full border border-shiro/20 px-6 py-3 font-display text-sm uppercase tracking-wider text-shiro transition-colors hover:border-straw hover:text-straw"
             >
               {t('demoVideo.cta')}
