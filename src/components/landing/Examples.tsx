@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { Reveal, SectionHeading } from '../showcase/Section'
 
-const EXAMPLE_SITE = (import.meta.env.VITE_EXAMPLE_SITE_URL as string | undefined) ?? 'https://kimeclub.onrender.com'
+const EXAMPLE_SITE = (import.meta.env.VITE_EXAMPLE_SITE_URL as string | undefined) ?? 'https://kimeclub.tatamistudio.net'
 const HUB = 'hub.tatamistudio.net'
 
 // Card that tilts toward the pointer, like lifting a print off the table.
